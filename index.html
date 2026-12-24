@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ContextCheck — Guided Digital Navigation. A child-friendly college Design Thinking prototype helping children aged 9–12 recognise misleading online recommendations." />
+  <title>ContextCheck — Guided Digital Navigation</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Prototype transparency bar -->
+  <div class="prototype-banner" role="note" aria-label="Prototype notice">
+    <div class="container prototype-banner__inner">
+      <span class="prototype-dot" aria-hidden="true"></span>
+      <span><strong>College Prototype (Simulated Data):</strong> No real internet scanning, monitoring, blocking, or personal data collection takes place.</span>
+    </div>
+  </div>
+
+  <!-- Consistent Top Header -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <button type="button" class="brand" data-nav="home" aria-label="Go to ContextCheck Home Dashboard">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" fill="none">
+            <rect width="36" height="36" rx="11" fill="#246147" />
+            <path d="M18 7.5L27 11.2V17.4C27 22.8 23.1 26.8 18 28.5C12.9 26.8 9 22.8 9 17.4V11.2L18 7.5Z" fill="#FBF8F1" fill-opacity="0.16" stroke="#FBF8F1" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M13.5 18.2L16.5 21.2L22.8 14.8" stroke="#F4C95D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">ContextCheck</span>
+          <span class="brand__tagline">Guided Digital Navigation</span>
+        </span>
+      </button>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <button type="button" class="nav-link" data-nav="home" data-nav-item="home">Home</button>
+        <button type="button" class="nav-link" data-nav="alternatives" data-nav-item="alternatives">Safer Picks</button>
+        <button type="button" class="nav-link" data-nav="false-flag" data-nav-item="false-flag">False Flag Demo</button>
+      </nav>
+
+      <div class="site-header__actions">
+        <button type="button" class="btn btn--help" data-nav="help" data-nav-item="help" aria-label="Ask a Trusted Adult">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <path d="M12 8v4" />
+            <path d="M12 16h.01" />
+          </svg>
+          <span>Ask a Trusted Adult</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="container main-content" tabindex="-1">
+    <!-- Accessible live region for screen transitions and simulated status updates -->
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Breadcrumb / Back Navigation Bar (shown on non-home screens) -->
+    <div id="back-bar" class="back-bar" hidden>
+      <button type="button" id="back-button" class="btn btn--ghost btn--sm">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="m12 19-7-7 7-7" />
+        </svg>
+        <span id="back-button-label">Back to Home</span>
+      </button>
+      <button type="button" class="btn btn--link btn--sm" data-nav="home">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5" />
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+        </svg>
+        <span>Home Dashboard</span>
+      </button>
+    </div>
+
+    <!-- =========================================================
+         SCREEN 1: HOME DASHBOARD
+         ========================================================= -->
+    <section id="screen-home" class="screen" data-screen="home" aria-labelledby="home-heading">
+      <div class="hero-card">
+        <div class="hero-card__content">
+          <div class="hero-eyebrow">
+            <span class="avatar-chip" aria-hidden="true">R</span>
+            <span>Sample Profile · Riya, Age 11 · Guided Mode</span>
+          </div>
+          <h1 id="home-heading" class="hero-title">Hi Riya! Ready to explore smart today?</h1>
+          <p class="hero-subtitle">
+            Browse your learning feed below. ContextCheck gently helps you pause, spot tricky clues, and ask for help whenever something feels off — without harsh blocking.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn--primary" id="hero-explore-btn">
+              Try Safety Pause Demo
+            </button>
+            <button type="button" class="btn btn--secondary" data-nav="false-flag">
+              Try False Flag Recovery
+            </button>
+          </div>
+        </div>
+        <div class="hero-card__visual" aria-hidden="true">
+          <div class="hero-status-card">
+            <div class="hero-status-card__badge">Guided Tip of the Day</div>
+            <p class="hero-status-card__quote">
+              “When a video promises an overnight secret or tells you to click right away, take five calm seconds to check who made it.”
+            </p>
+            <div class="hero-status-card__footer">
+              <span class="pill pill--green">You stay in control</span>
+              <span class="pill pill--yellow">No spying</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Feed: Suspicious Recommendation + School Biology False Flag -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Explore &amp; Practice Scenarios</h2>
+            <p class="section-desc">Pick a simulated card below to see how ContextCheck guides decisions calmly.</p>
+          </div>
+        </div>
+
+        <div class="scenario-grid" id="scenario-grid">
+          <!-- Populated dynamically from js/data.js -->
+        </div>
+      </div>
+
+      <!-- Educational Video Recommendations -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Recommended Educational Videos</h2>
+            <p class="section-desc">Curated sample videos suited for ages 9–12 (simulated preview only).</p>
+          </div>
+        </div>
+
+        <div class="card-grid" id="home-edu-grid">
+          <!-- Populated dynamically from js/data.js -->
+        </div>
+
+        <div id="home-video-feedback" class="inline-feedback" role="status" aria-live="polite" hidden>
+          <!-- Filled when user opens an educational video preview -->
+        </div>
+      </div>
+
+      <!-- Compact Prototype Limitations & Design Notes -->
+      <section class="limitations-card" id="limitations" aria-labelledby="limitations-heading">
+        <div class="limitations-card__header">
+          <span class="limitations-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+          </span>
+          <h2 id="limitations-heading" class="limitations-title">About This Prototype &amp; Its Limitations</h2>
+        </div>
+        <p class="limitations-lead">
+          ContextCheck is a college Design Thinking and Engineering concept prototype for <em>“Children Navigating Digital Content.”</em> It demonstrates supportive, non-punitive safety guidance rather than real-world filtering software.
+        </p>
+        <ul class="limitations-list">
+          <li><strong>Sample content only:</strong> All videos, thumbnails, creators, warnings, and school lessons are fictional mock data.</li>
+          <li><strong>No live scanning or blocking:</strong> The prototype does not inspect websites, evaluate real URLs, or block internet access.</li>
+          <li><strong>No real monitoring or messaging:</strong> Help requests and false-flag reports are simulated locally and never sent anywhere.</li>
+          <li><strong>Zero personal data collected:</strong> Nothing you click or select is stored on a server or shared with third parties.</li>
+        </ul>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: SAFETY WARNING (5-SECOND PAUSE + EXPLANATION)
+         ========================================================= -->
+    <section id="screen-warning" class="screen" data-screen="warning" aria-labelledby="warning-heading" hidden>
+      <div class="screen-intro">
+        <span class="pill pill--yellow">Step 1 · Guided Safety Check</span>
+        <h1 id="warning-heading" class="screen-title">Let’s take a calm look before opening this</h1>
+        <p class="screen-subtitle">
+          ContextCheck spotted a few common online tricks in this sample recommendation. Taking a short pause helps your brain decide clearly.
+        </p>
+      </div>
+
+      <!-- Simulated 5-second Pause Panel -->
+      <div id="pause-panel" class="pause-card" aria-live="polite">
+        <div class="pause-visual" aria-hidden="true">
+          <svg class="countdown-ring" viewBox="0 0 120 120" width="120" height="120">
+            <circle class="countdown-ring__track" cx="60" cy="60" r="52" />
+            <circle id="countdown-ring-progress" class="countdown-ring__progress" cx="60" cy="60" r="52" />
+          </svg>
+          <span id="countdown-number" class="countdown-number">5</span>
+        </div>
+
+        <div class="pause-copy">
+          <span class="pill pill--green">Simulated 5-Second Pause</span>
+          <h2 id="pause-title" class="pause-title">Breathe in… let’s check the clues together</h2>
+          <p id="pause-status" class="pause-desc">
+            Waiting 5 seconds gives you space to think before clicking. Your safety guide will open automatically when the timer finishes.
+          </p>
+          <p class="micro-note">
+            Prototype note: This pause is simulated for learning. ContextCheck is <strong>not</strong> scanning the live internet.
+          </p>
+        </div>
+      </div>
+
+      <!-- Explanatory Warning Card (revealed clearly after 5-second pause) -->
+      <div id="warning-detail" class="warning-card" hidden>
+        <div class="warning-card__header">
+          <div class="warning-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <div>
+            <span class="warning-label">Why this may be misleading or unsafe</span>
+            <h2 id="warning-item-title" class="warning-card__title"></h2>
+            <p id="warning-item-meta" class="warning-card__meta"></p>
+          </div>
+        </div>
+
+        <div class="warning-card__body">
+          <div class="clues-grid" id="warning-clues">
+            <!-- Populated from js/data.js -->
+          </div>
+
+          <div class="callout-box callout-box--cream">
+            <strong>Good question to ask yourself:</strong>
+            <span id="warning-reflection"></span>
+          </div>
+
+          <p class="disclaimer-line">
+            <strong>Simulated check:</strong> This warning uses built-in sample clues to help practice digital judgement. ContextCheck does not scan real internet content.
+          </p>
+        </div>
+
+        <div class="warning-card__actions">
+          <button type="button" class="btn btn--primary btn--lg" data-nav="alternatives">
+            View Safer Alternatives
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+          <button type="button" class="btn btn--secondary btn--lg" id="warning-help-btn">
+            Ask a Trusted Adult
+          </button>
+          <button type="button" class="btn btn--ghost" id="replay-pause-btn">
+            Replay 5-Second Pause
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: SAFER ALTERNATIVES
+         ========================================================= -->
+    <section id="screen-alternatives" class="screen" data-screen="alternatives" aria-labelledby="alternatives-heading" hidden>
+      <div class="screen-intro">
+        <span class="pill pill--green">Step 2 · Better Choices</span>
+        <h1 id="alternatives-heading" class="screen-title">Three safer ways to learn this topic</h1>
+        <p class="screen-subtitle">
+          Still curious about doing well on tests and learning smarter? These three age-appropriate sample videos explain real study science without pop-ups or downloads.
+        </p>
+      </div>
+
+      <div class="card-grid card-grid--three" id="alternatives-grid">
+        <!-- Populated from js/data.js -->
+      </div>
+
+      <!-- Selection Confirmation Panel -->
+      <div id="alternative-confirmation" class="confirmation-card" role="status" aria-live="polite" hidden>
+        <div class="confirmation-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5" />
+          </svg>
+        </div>
+        <div class="confirmation-card__content">
+          <span class="pill pill--green">Great Choice! (Simulated)</span>
+          <h2 id="alt-confirm-title" class="confirmation-card__title"></h2>
+          <p id="alt-confirm-desc" class="confirmation-card__desc"></p>
+
+          <div class="simulated-player" aria-label="Simulated video preview">
+            <div class="simulated-player__screen" id="alt-confirm-thumb"></div>
+            <div class="simulated-player__bar">
+              <span class="simulated-player__badge">Simulated Preview</span>
+              <span id="alt-confirm-meta"></span>
+            </div>
+          </div>
+
+          <p class="micro-note">
+            No external video is loaded or streamed. In this prototype, selecting an alternative confirms a safe guided choice.
+          </p>
+
+          <div class="confirmation-card__actions">
+            <button type="button" class="btn btn--primary" data-nav="home">Back to Home Dashboard</button>
+            <button type="button" class="btn btn--secondary" id="clear-alt-btn">Choose Another Video</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4: ASK A TRUSTED ADULT
+         ========================================================= -->
+    <section id="screen-help" class="screen" data-screen="help" aria-labelledby="help-heading" hidden>
+      <div class="screen-intro">
+        <span class="pill pill--green">Always Here to Help</span>
+        <h1 id="help-heading" class="screen-title">Ask a trusted adult</h1>
+        <p class="screen-subtitle">
+          It is always okay to check in with a parent, guardian, or teacher. Pick what matches best below to practice asking for help — no real message is sent.
+        </p>
+      </div>
+
+      <div class="help-layout">
+        <form id="help-form" class="help-card" novalidate>
+          <fieldset class="help-fieldset">
+            <legend class="help-legend">1. What would you like help with?</legend>
+            <div class="category-list" id="help-categories">
+              <!-- Populated from js/data.js -->
+            </div>
+            <p id="help-error" class="form-error" role="alert" hidden>
+              Please pick a category above so we can prepare a helpful sample note.
+            </p>
+          </fieldset>
+
+          <fieldset class="help-fieldset">
+            <legend class="help-legend">2. Who do you imagine asking? <span class="legend-optional">(optional)</span></legend>
+            <div class="chip-group" id="help-adults">
+              <!-- Populated from js/data.js -->
+            </div>
+          </fieldset>
+
+          <fieldset class="help-fieldset">
+            <legend class="help-legend">3. Add a quick safe note <span class="legend-optional">(no personal info needed)</span></legend>
+            <div class="chip-group" id="help-notes">
+              <!-- Populated from js/data.js -->
+            </div>
+            <p class="privacy-note">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+              <span>Privacy tip: This form skips free-text typing so you never accidentally enter your address, phone number, or password.</span>
+            </p>
+          </fieldset>
+
+          <div class="help-form__actions">
+            <button type="submit" class="btn btn--primary btn--lg">
+              Send Simulated Help Request
+            </button>
+            <button type="button" class="btn btn--ghost" data-nav="home">Cancel</button>
+          </div>
+        </form>
+
+        <!-- Reassuring Confirmation Card -->
+        <div id="help-confirmation" class="confirmation-card" role="status" aria-live="polite" hidden>
+          <div class="confirmation-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </div>
+          <div class="confirmation-card__content">
+            <span class="pill pill--green">You Did the Right Thing</span>
+            <h2 class="confirmation-card__title">Help request simulated!</h2>
+            <p class="confirmation-card__desc">
+              Asking a trusted adult is a smart, brave move. In the real app, this note would gently start a conversation so you don’t have to figure it out alone.
+            </p>
+
+            <div class="summary-box" id="help-summary">
+              <!-- Filled dynamically -->
+            </div>
+
+            <div class="callout-box callout-box--yellow">
+              <strong>Prototype reminder:</strong> No real email, text message, or notification was sent. You can talk to a parent, guardian, or teacher directly anytime.
+            </div>
+
+            <div class="confirmation-card__actions">
+              <button type="button" class="btn btn--primary" data-nav="home">Return to Home Dashboard</button>
+              <button type="button" class="btn btn--secondary" id="new-help-btn">Send Another Demo Request</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calm Side Info Card -->
+        <aside class="support-aside" aria-label="Safety reminders">
+          <div class="support-aside__card">
+            <h2 class="support-aside__title">Why ContextCheck doesn’t “snitch”</h2>
+            <p class="support-aside__text">
+              Instead of secretly reporting everything you view, ContextCheck lets <strong>you</strong> choose when to ask for backup.
+            </p>
+            <ul class="check-list">
+              <li>No surprise screenshots or hidden logs</li>
+              <li>Calm conversation starters</li>
+              <li>Works even if you’re just unsure</li>
+            </ul>
+          </div>
+          <div class="support-aside__card support-aside__card--yellow">
+            <h2 class="support-aside__title">If something ever scares you</h2>
+            <p class="support-aside__text">
+              You can close the tab right away and tell a parent, teacher, or school counselor. You will never be in trouble for asking.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 5: FALSE FLAG RECOVERY
+         ========================================================= -->
+    <section id="screen-false-flag" class="screen" data-screen="false-flag" aria-labelledby="false-flag-heading" hidden>
+      <div class="screen-intro">
+        <span class="pill pill--yellow">Prototype Demo · When Filters Make Mistakes</span>
+        <h1 id="false-flag-heading" class="screen-title">False flag recovery</h1>
+        <p class="screen-subtitle">
+          Even helpful safety guides can misunderstand school topics. This demo shows a legitimate Grade 6 biology resource that was flagged by mistake — and how Riya can fix it calmly.
+        </p>
+      </div>
+
+      <!-- State A: Incorrect Warning Shown -->
+      <div id="false-flag-active" class="false-flag-card">
+        <div class="resource-preview-strip">
+          <div class="resource-preview-strip__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="resource-tag">School Resource (Simulated) · Grade 6 Biology</div>
+            <h2 id="ff-resource-title" class="resource-title"></h2>
+            <p id="ff-resource-source" class="resource-meta"></p>
+          </div>
+        </div>
+
+        <div class="mistake-banner" role="alert">
+          <div class="mistake-banner__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="mistake-banner__title">Incorrect Warning Triggered (Demo)</h3>
+            <p id="ff-warning-reason" class="mistake-banner__text"></p>
+          </div>
+        </div>
+
+        <div class="flagged-terms">
+          <span class="flagged-terms__label">Words that confused the sample check:</span>
+          <div class="term-pills" id="ff-terms">
+            <!-- Populated from js/data.js -->
+          </div>
+        </div>
+
+        <div class="ff-reason-block">
+          <p class="help-legend">Why do you think this warning is wrong? <span class="legend-optional">(optional)</span></p>
+          <div class="chip-group" id="ff-reasons">
+            <!-- Populated from js/data.js -->
+          </div>
+        </div>
+
+        <div class="false-flag-card__actions">
+          <button type="button" class="btn btn--primary btn--lg" id="report-false-flag-btn">
+            Report False Flag
+          </button>
+          <button type="button" class="btn btn--secondary btn--lg" id="ff-help-btn">
+            Ask a Trusted Adult
+          </button>
+        </div>
+      </div>
+
+      <!-- State B: Restored Confirmation -->
+      <div id="false-flag-resolved" class="confirmation-card confirmation-card--column" role="status" aria-live="polite" hidden>
+        <div class="ff-resolved-header">
+          <div class="confirmation-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </div>
+          <div>
+            <span class="pill pill--green">Issue Marked for Review</span>
+            <h2 class="confirmation-card__title">Access has been restored in this prototype</h2>
+            <p class="confirmation-card__desc" id="ff-resolved-desc"></p>
+          </div>
+        </div>
+
+        <div class="summary-box" id="ff-ticket-summary">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Simulated Restored Biology Lesson -->
+        <article class="restored-lesson" aria-label="Restored Grade 6 biology lesson preview">
+          <div class="restored-lesson__header">
+            <span class="pill pill--green">Access Restored · Sample Lesson</span>
+            <span class="restored-lesson__source" id="ff-lesson-source"></span>
+          </div>
+          <div class="restored-lesson__grid">
+            <div class="restored-lesson__art" id="ff-lesson-art"></div>
+            <div>
+              <h3 class="restored-lesson__title" id="ff-lesson-title"></h3>
+              <p class="restored-lesson__text" id="ff-lesson-body"></p>
+              <ul class="check-list" id="ff-lesson-points"></ul>
+            </div>
+          </div>
+        </article>
+
+        <div class="confirmation-card__actions">
+          <button type="button" class="btn btn--primary" data-nav="home">Back to Home Dashboard</button>
+          <button type="button" class="btn btn--secondary" id="reset-false-flag-btn">Replay False Flag Demo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <strong>ContextCheck</strong> — Guided Digital Navigation · College Design Thinking &amp; Engineering Prototype
+      </div>
+      <div class="site-footer__links">
+        <button type="button" class="footer-link" data-nav="home">Home</button>
+        <button type="button" class="footer-link" data-nav="alternatives">Safer Picks</button>
+        <button type="button" class="footer-link" data-nav="false-flag">False Flag Demo</button>
+        <button type="button" class="footer-link" data-nav="help">Ask a Trusted Adult</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
